@@ -12,6 +12,9 @@ def test_subtract():
 def test_multiply():
     assert multiply(3, 6) == 18
 
+def test_circleArea():
+    assert CircleArea(-4) == "Error"
+
 def test_multiply_odd():
     a, b = 5, 7
     result = multiply(a, b)
