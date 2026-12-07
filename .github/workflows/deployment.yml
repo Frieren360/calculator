@@ -40,10 +40,11 @@ jobs:
           RELEASE_COMMIT: ${{ github.event.workflow_run.head_sha }}
         run: |
           podman build \
-            --label "org.opencontainers.image.source = $GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
-            --label "org.opencontainers.image.version = $VERSION" \
-            --label "org.opencontainers.image.revision = $RELEASE_COMMIT" \
+            --label "org.opencontainers.image.source=$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.version=$VERSION" \
+            --label "org.opencontainers.image.revision=$RELEASE_COMMIT" \
             --tag "$IMAGE" .
+
       - name: Save image and checksums
         run: |
           podman save --format docker-archive --output calculator-image.tar "$IMAGE"
