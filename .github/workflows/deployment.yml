@@ -44,7 +44,6 @@ jobs:
             --label "org.opencontainers.image.version = $VERSION" \
             --label "org.opencontainers.image.revision = $RELEASE_COMMIT" \
             --tag "$IMAGE" .
-
       - name: Save image and checksums
         run: |
           podman save --format docker-archive --output calculator-image.tar "$IMAGE"
